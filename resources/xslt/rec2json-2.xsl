@@ -48,13 +48,13 @@
         <!--<xsl:copy-of select="$rec"/>-->
         <xsl:value-of select="js:xml-to-json($rec)"/>
     </xsl:template>
-    
+
     <xsl:template match="@*">
         <js:string key="@{local-name()}">
             <xsl:value-of select="."/>
         </js:string>
     </xsl:template>
-    
+
     <xsl:function name="clariah:toMax" as="xs:double">
         <xsl:param name="max"/>
         <xsl:choose>
@@ -77,7 +77,7 @@
         <xsl:choose>
             <xsl:when test="exists(*)">
                 <js:map>
-                    <xsl:if test="clariah:toMax($t/@CardinalityMax) eq 1">
+                    <xsl:if test="clariah:toMax($t/@CardinalityMax) eq 1 and not($t/@Multilingual = 'true')">
                         <xsl:attribute name="key" select="$name"/>
                     </xsl:if>
                     <xsl:if test="exists(@*)">
@@ -86,7 +86,7 @@
                     <xsl:for-each-group select="*" group-by="local-name()">
                         <xsl:variable name="tt" select="$t/*[@name=current-grouping-key()]"/>
                         <xsl:choose>
-                            <xsl:when test="clariah:toMax($tt/@CardinalityMax) eq 1">
+                            <xsl:when test="clariah:toMax($tt/@CardinalityMax) eq 1 and not($tt/@Multilingual = 'true')">
                                 <xsl:apply-templates select="current-group()">
                                     <xsl:with-param name="tweak" select="$t"/>
                                 </xsl:apply-templates>
@@ -104,7 +104,7 @@
             </xsl:when>
             <xsl:otherwise>
                 <js:map>
-                    <xsl:if test="clariah:toMax($t/@CardinalityMax) eq 1">
+                    <xsl:if test="clariah:toMax($t/@CardinalityMax) eq 1 and not($t/@Multilingual = 'true')">
                         <xsl:attribute name="key" select="$name"/>
                     </xsl:if>
                     <xsl:apply-templates select="@*"/>
